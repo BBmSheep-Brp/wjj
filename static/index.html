@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>升学与就业路径智能评估助手</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <h1>升学与就业路径智能评估助手</h1>
+      <span class="subtitle">评估考研、考公、企业就业的匹配度，为考研方向分层推荐目标院校，本地模型离线运行</span>
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <!-- 首页 -->
+    <section id="view-home" class="card home-card">
+      <div class="intro">
+        <h2>开始一次路径评估</h2>
+        <p>完成十道情况自评题，系统按学业基础、深造意愿、职业取向、现实压力等维度加权打分，判断考研、考公与企业就业哪条路更契合；若偏向考研，再按地区与风险偏好给出冲刺、稳妥、保底三档院校参考。</p>
+      </div>
+
+      <div class="track-grid" id="track-cards"></div>
+
+      <fieldset class="block prefs">
+        <legend>补充偏好（可选）</legend>
+        <div class="pref-row">
+          <label for="pref-score">考研预估分（0—500，留空不填）</label>
+          <input type="number" id="pref-score" min="0" max="500" placeholder="例如 320">
+        </div>
+        <div class="pref-row">
+          <span class="pref-label">地域偏好</span>
+          <div class="radio-group" id="pref-region">
+            <label><input type="radio" name="region" value="北京"> 留北京</label>
+            <label><input type="radio" name="region" value="家乡"> 回家乡/省会</label>
+            <label><input type="radio" name="region" value="不限" checked> 不限</label>
+          </div>
+        </div>
+        <div class="pref-row">
+          <span class="pref-label">报考风险倾向</span>
+          <div class="radio-group" id="pref-risk">
+            <label><input type="radio" name="risk" value="敢冲"> 敢于冲刺</label>
+            <label><input type="radio" name="risk" value="稳妥" checked> 稳妥为主</label>
+            <label><input type="radio" name="risk" value="求稳"> 只求上岸</label>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="actions center">
+        <button id="btn-start" class="btn-primary">开始评估</button>
+      </div>
+
+      <fieldset class="block schools-box">
+        <legend>参考院校库（示例，以官方简章为准）</legend>
+        <div id="school-tags" class="school-tags"></div>
+      </fieldset>
+    </section>
+
+    <!-- 问卷页 -->
+    <section id="view-quiz" class="card quiz-card hidden">
+      <div class="quiz-head">
+        <span id="quiz-progress">第 1 / 10 题</span>
+        <span id="quiz-dim" class="chip"></span>
+      </div>
+      <h3 id="quiz-question"></h3>
+      <div id="options-list" class="options"></div>
+      <div class="actions quiz-actions">
+        <button id="btn-prev" class="btn-ghost">上一题</button>
+        <button id="btn-next" class="btn-primary">下一题</button>
+        <button id="btn-submit" class="btn-primary hidden">生成评估报告</button>
+      </div>
+    </section>
+
+    <!-- 结果页 -->
+    <section id="view-result" class="card result-card hidden">
+      <div class="result-overall">
+        <div class="overall-num" id="result-top">—</div>
+        <div class="overall-text" id="result-summary"></div>
+      </div>
+
+      <h3>三条路径匹配度</h3>
+      <div id="result-scores" class="mastery-list"></div>
+
+      <h3>路径支撑要点</h3>
+      <div id="result-reason" class="reason-list"></div>
+
+      <h3>考研院校分层参考</h3>
+      <div id="result-schools" class="school-groups"></div>
+
+      <div class="actions">
+        <button id="btn-retry" class="btn-primary">重新评估</button>
+        <button id="btn-back-home" class="btn-ghost">返回首页</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "tracks": {
+    "postgrad": {
+      "label": "考研深造",
+      "short": "考研",
+      "desc": "攻读电子信息/通信方向硕士，延长学业周期，提升技术门槛与学历层次"
+    },
+    "civil": {
+      "label": "考公与定向选调",
+      "short": "考公",
+      "desc": "报考公务员、事业单位、定向选调等体制内岗位，侧重稳定、编制与综合面试"
+    },
+    "job": {
+      "label": "企业就业",
+      "short": "就业",
+      "desc": "进入运营商、通信设备、互联网或硬件企业，尽早积累工作经验与收入"
+    }
+  },
+  "strategy": {
+    "base_score": 50.0,
+    "score_min": 0.0,
+    "score_max": 100.0,
+    "fit_strong": 65.0,
+    "fit_moderate": 50.0,
+    "shortlist_size": 6,
+    "school_level": {
+      "3": "冲刺",
+      "2": "稳妥",
+      "1": "保底"
+    }
+  }
+}

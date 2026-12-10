@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>考研智能择校推荐系统</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <h1>考研智能择校推荐系统</h1>
+      <span class="subtitle">按报考专业匹配院校，结合性格取向、地区、背景与分数分层推荐，本地离线运行</span>
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <!-- 六步向导 -->
+    <section id="view-wizard" class="card">
+      <div class="stepper" id="stepper"></div>
+
+      <!-- 第 1 步：报考专业 -->
+      <div class="step" id="step-1">
+        <h2>第一步：报考专业方向</h2>
+        <p class="step-desc">先选择你打算报考的专业方向，系统只在该方向对应的院校范围内推荐，不同方向的院校参考区间会分别列出。</p>
+        <div id="major-list" class="options"></div>
+      </div>
+
+      <!-- 第 2 步：性格取向 -->
+      <div class="step hidden" id="step-2">
+        <h2>第二步：性格与取向</h2>
+        <p class="step-desc">下面几道题帮助判断你的科研 / 工程倾向、风险偏好与学位规划，用于匹配院校风格。</p>
+        <div id="persona-list" class="options"></div>
+      </div>
+
+      <!-- 第 3 步：地区偏好 -->
+      <div class="step hidden" id="step-3">
+        <h2>第三步：意向地区</h2>
+        <p class="step-desc">选择你愿意就读或发展的地区，可多选；选“不限地区”则不做地域限制。</p>
+        <div id="region-chips" class="chips"></div>
+      </div>
+
+      <!-- 第 4 步：基础与背景 -->
+      <div class="step hidden" id="step-4">
+        <h2>第四步：基础与获奖背景</h2>
+        <p class="step-desc">选择你的本科层次、成绩排名、英语、科研、竞赛与项目情况，系统据此评估背景支撑度。</p>
+        <div id="bg-list" class="bg-list"></div>
+      </div>
+
+      <!-- 第 5 步：层次与学位 -->
+      <div class="step hidden" id="step-5">
+        <h2>第五步：院校层次与学位倾向</h2>
+        <p class="step-desc">你对院校层次的接受度，以及更倾向学硕还是专硕。</p>
+        <div class="form-block">
+          <label class="form-label">院校层次倾向</label>
+          <div id="tier-group" class="option-row"></div>
+        </div>
+        <div class="form-block">
+          <label class="form-label">学位类型倾向</label>
+          <div id="degree-group" class="option-row"></div>
+        </div>
+      </div>
+
+      <!-- 第 6 步：预估分数 -->
+      <div class="step hidden" id="step-6">
+        <h2>第六步：预估分数</h2>
+        <p class="step-desc">填写你目前预估的考研总分（0—500），留空则分数匹配按中性参考。分数仅为示例区间对照，以当年官方分数线为准。</p>
+        <div class="control-row">
+          <label for="score-input">预估总分</label>
+          <input type="number" id="score-input" min="0" max="500" placeholder="例如 320">
+        </div>
+        <div class="summary-box" id="review-box"></div>
+      </div>
+
+      <div class="wizard-actions">
+        <button id="btn-prev" class="btn-ghost">上一步</button>
+        <button id="btn-next" class="btn-primary">下一步</button>
+        <button id="btn-submit" class="btn-primary hidden">生成择校推荐</button>
+      </div>
+    </section>
+
+    <!-- 结果页 -->
+    <section id="view-result" class="card hidden">
+      <div class="result-overall">
+        <div>
+          <h2 id="result-summary">—</h2>
+          <div class="result-tags" id="result-tags"></div>
+        </div>
+        <button id="btn-edit" class="btn-ghost">返回修改</button>
+      </div>
+
+      <div class="metric-grid" id="result-overview"></div>
+
+      <div id="result-groups"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

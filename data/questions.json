@@ -1,0 +1,122 @@
+{
+  "persona": [
+    {
+      "id": "p1",
+      "text": "面对专业问题，你更享受哪一种方式？",
+      "options": [
+        { "text": "读文献、推导理论，把原理研究透", "score": { "research": 2, "engineering": 0 } },
+        { "text": "动手做项目、调试实现，看到成品", "score": { "research": 0, "engineering": 2 } },
+        { "text": "两者都可以，主要看研究方向", "score": { "research": 1, "engineering": 1 } }
+      ]
+    },
+    {
+      "id": "p2",
+      "text": "在报考院校的风险取舍上，你更接近哪种态度？",
+      "options": [
+        { "text": "敢冲更高层次名校，愿意承担落榜风险", "score": { "risk": 2 } },
+        { "text": "稳中求进，选择与自身水平匹配的学校", "score": { "risk": 1 } },
+        { "text": "只求稳妥上岸，不冒险冲高", "score": { "risk": 0 } }
+      ]
+    },
+    {
+      "id": "p3",
+      "text": "平时完成学业任务，你更习惯哪种方式？",
+      "options": [
+        { "text": "独立钻研，习惯自己查资料、推进进度", "score": { "independent": 2, "team": 0 } },
+        { "text": "团队协作，通过交流讨论把问题解决", "score": { "independent": 0, "team": 2 } },
+        { "text": "视任务而定，两种方式都能适应", "score": { "independent": 1, "team": 1 } }
+      ]
+    },
+    {
+      "id": "p4",
+      "text": "研究生阶段之后的规划更偏向？",
+      "options": [
+        { "text": "想继续读博、走学术科研路线", "score": { "degree": 0, "research": 1 } },
+        { "text": "读专业硕士，毕业后尽快进入行业就业", "score": { "degree": 1, "engineering": 1 } },
+        { "text": "还没想好，先看重学校层次和方向", "score": { "degree": 0.5 } }
+      ]
+    }
+  ],
+  "background": [
+    {
+      "id": "tier",
+      "label": "本科院校层次",
+      "options": [
+        { "text": "985 / 重点院校", "value": "985", "weight": 3 },
+        { "text": "211 院校", "value": "211", "weight": 2 },
+        { "text": "普通双非院校", "value": "双非", "weight": 1 }
+      ]
+    },
+    {
+      "id": "rank",
+      "label": "专业成绩排名",
+      "options": [
+        { "text": "专业前 10%", "value": "top10", "weight": 3 },
+        { "text": "专业前 30%", "value": "top30", "weight": 2 },
+        { "text": "中等水平", "value": "mid", "weight": 1 },
+        { "text": "排名偏后", "value": "low", "weight": 0 }
+      ]
+    },
+    {
+      "id": "english",
+      "label": "英语基础",
+      "options": [
+        { "text": "六级已通过", "value": "cet6", "weight": 2 },
+        { "text": "四级水平", "value": "cet4", "weight": 1 },
+        { "text": "英语较薄弱", "value": "weak", "weight": 0 }
+      ]
+    },
+    {
+      "id": "research_exp",
+      "label": "科研经历",
+      "options": [
+        { "text": "有论文或专利成果", "value": "paper", "weight": 2 },
+        { "text": "参与过导师课题或项目", "value": "project", "weight": 1 },
+        { "text": "暂无科研经历", "value": "none", "weight": 0 }
+      ]
+    },
+    {
+      "id": "award",
+      "label": "学科竞赛获奖",
+      "options": [
+        { "text": "国家级奖项", "value": "national", "weight": 2 },
+        { "text": "省级奖项", "value": "province", "weight": 1 },
+        { "text": "校级奖项或无", "value": "school", "weight": 0 }
+      ]
+    },
+    {
+      "id": "project",
+      "label": "工程实践项目",
+      "options": [
+        { "text": "有较完整的开发或设计项目", "value": "rich", "weight": 2 },
+        { "text": "做过课程设计类项目", "value": "course", "weight": 1 },
+        { "text": "暂无项目经历", "value": "none", "weight": 0 }
+      ]
+    }
+  ],
+  "regions": [
+    { "id": "beijing", "name": "北京" },
+    { "id": "yangtze", "name": "长三角" },
+    { "id": "pearl", "name": "珠三角" },
+    { "id": "home", "name": "家乡 / 内蒙" },
+    { "id": "southwest", "name": "西南" },
+    { "id": "south", "name": "华南" },
+    { "id": "any", "name": "不限地区" }
+  ],
+  "tier_pref": [
+    { "id": "elite", "text": "优先 985，其次 211" },
+    { "id": "main211", "text": "211 为主，双非择优" },
+    { "id": "open", "text": "双非好专业也可以接受" }
+  ],
+  "degree_pref": [
+    { "id": "academic", "text": "倾向学硕" },
+    { "id": "professional", "text": "倾向专硕" },
+    { "id": "both", "text": "学硕专硕均可" }
+  ],
+  "majors": [
+    { "id": "comm", "name": "通信与信息系统", "desc": "通信学硕方向，侧重信号处理、通信理论与网络" },
+    { "id": "ei", "name": "电子信息", "desc": "电子信息类专硕，侧重工程实现与就业导向" },
+    { "id": "cs", "name": "计算机技术", "desc": "计算机软件、人工智能与系统开发方向" },
+    { "id": "control", "name": "控制工程", "desc": "自动化、智能控制与嵌入式系统方向" }
+  ]
+}
